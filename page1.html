@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weed Detection - agroGen.AI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <span class="logo-text">agroGen.AI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="page1.html" class="nav-link active">Weed Detection</a></li>
+                <li><a href="page2.html" class="nav-link">Analytics</a></li>
+                <li><a href="page3.html" class="nav-link">Pre-Crop Intelligence</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Weed Detection System</h1>
+            <p class="page-subtitle">Upload your agricultural images for AI-powered weed identification and analysis</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+        <div class="container">
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <div class="upload-card">
+                    <div class="upload-icon">📤</div>
+                    <h2>Upload Image</h2>
+                    <p>Drag and drop your image here or click to browse</p>
+                    <input type="file" id="imageInput" accept="image/*" class="file-input">
+                    <label for="imageInput" class="upload-button">Choose Image</label>
+                    <div class="image-preview" id="imagePreview"></div>
+                </div>
+            </div>
+
+            <!-- Detection Results -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2 class="section-title">Detection Results</h2>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-icon">🎯</div>
+                        <div class="result-value" id="weedCount">0</div>
+                        <div class="result-label">Weeds Detected</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-icon">📊</div>
+                        <div class="result-value" id="density">0%</div>
+                        <div class="result-label">Weed Density</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-icon">📏</div>
+                        <div class="result-value" id="growthHeight">0 cm</div>
+                        <div class="result-label">Growth Height</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-icon">🌿</div>
+                        <div class="result-value" id="ecoscore">0</div>
+                        <div class="result-label">Eco Score</div>
+                    </div>
+                </div>
+
+                <!-- Heatmap Visualization -->
+                <div class="visualization-section">
+                    <h3>Weed Density Heatmap</h3>
+                    <div class="heatmap-container">
+                        <canvas id="heatmapCanvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Coordinates Table -->
+                <div class="coordinates-section">
+                    <h3>Detected Weed Coordinates</h3>
+                    <div class="table-container">
+                        <table id="coordinatesTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>X Coordinate</th>
+                                    <th>Y Coordinate</th>
+                                    <th>Width</th>
+                                    <th>Height</th>
+                                    <th>Confidence</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coordinatesBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="analyzeBtn" style="display: none;">Analyze Image</button>
+                <button class="btn btn-secondary" id="resetBtn" style="display: none;">Reset</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>agroGen.AI</h3>
+                    <p>Transforming agriculture with artificial intelligence</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="page1.html">Weed Detection</a></li>
+                        <li><a href="page2.html">Analytics</a></li>
+                        <li><a href="page3.html">Pre-Crop Intelligence</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Technology</h4>
+                    <ul>
+                        <li>YOLO Detection</li>
+                        <li>Machine Learning</li>
+                        <li>Computer Vision</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 agroGen.AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="page1.js"></script>
+</body>
+</html>
