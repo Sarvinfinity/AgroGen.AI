@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>agroGen.AI - Smart Agriculture Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="translations.js"></script>
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -15,11 +19,17 @@
                 <span class="logo-text">agroGen.AI</span>
             </div>
             <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link active">Home</a></li>
-                <li><a href="page1.html" class="nav-link">Weed Detection</a></li>
-                <li><a href="page2.html" class="nav-link">Analytics</a></li>
-                <li><a href="page3.html" class="nav-link">Pre-Crop Intelligence</a></li>
+                <li><a href="index.html" class="nav-link active" data-i18n="nav.home">Home</a></li>
+                <li><a href="page1.html" class="nav-link" data-i18n="nav.weed_detection">Weed Detection</a></li>
+                <li><a href="page2.html" class="nav-link" data-i18n="nav.analytics">Analytics</a></li>
+                <li><a href="page3.html" class="nav-link" data-i18n="nav.pre_crop">Pre-Crop Intelligence</a></li>
+                <li><a href="page4.html" class="nav-link" data-i18n="nav.3d_visualization">3D-Visualization</a></li>
+                <li><a href=" http://127.0.0.1:5000" class="nav-link" data-i18n="nav.ai_assistant">AI Assistant</a></li>
             </ul>
+            <div class="language-switcher">
+                <button class="lang-btn active" onclick="setLanguage('en')">English</button>
+                <button class="lang-btn" onclick="setLanguage('ta')">தமிழ்</button>
+            </div>
             <div class="hamburger">
                 <span></span>
                 <span></span>
@@ -32,67 +42,78 @@
     <section class="hero">
         <div class="hero-content">
             <h1 class="hero-title">
-                <span class="gradient-text">Smart Agriculture</span>
-                <br>Powered by AI
+                <span class="gradient-text" data-i18n="hero.title">Smart Agriculture</span>
+                <br data-i18n="hero.subtitle">Powered by AI
             </h1>
-            <p class="hero-subtitle">
+            <p class="hero-subtitle" data-i18n="hero.description">
                 Revolutionize your farming with advanced weed detection, growth monitoring, and eco-scoring technology
             </p>
             <div class="hero-buttons">
-                <a href="page1.html" class="btn btn-primary">Start Detection</a>
-                <a href="page2.html" class="btn btn-secondary">View Analytics</a>
-                <a href="page3.html" class="btn btn-primary" style="background: linear-gradient(135deg, #3d6b2e 0%, #5a9c40 100%);">Pre-Crop Intelligence</a>
+                <a href="page1.html" class="btn btn-primary" data-i18n="hero.btn_detection">Start Detection</a>
+                <a href="page4.html" class="btn btn-3d" data-i18n="hero.btn_3d">3D-Visualization</a>
+                <a href="page2.html" class="btn btn-secondary" data-i18n="hero.btn_analytics">Analytics</a>
+                <a href="page3.html" class="btn btn-primary btn-pre-crop" data-i18n="hero.btn_pre_crop">Pre-Crop Intelligence</a>
             </div>
         </div>
-        <div class="hero-visual">
+        <div class="hero-visual hero-cards-grid">
+            <!-- All cards fully visible: icon + title clear, order 1→5 -->
             <div class="floating-card card-1">
-                <div class="card-icon">🔍</div>
-                <div class="card-text">Weed Detection</div>
+                <div class="card-icon-wrap"><span class="card-icon">🔍</span></div>
+                <div class="card-text" data-i18n="hero.card_weed">Weed Detection</div>
             </div>
             <div class="floating-card card-2">
-                <div class="card-icon">📊</div>
-                <div class="card-text">Growth Analysis</div>
+                <div class="card-icon-wrap"><span class="card-icon">📊</span></div>
+                <div class="card-text" data-i18n="hero.card_growth">Growth Analysis</div>
             </div>
             <div class="floating-card card-3">
-                <div class="card-icon">🌿</div>
-                <div class="card-text">Eco Scoring</div>
+                <div class="card-icon-wrap"><span class="card-icon">🌿</span></div>
+                <div class="card-text" data-i18n="hero.card_eco">Eco Scoring</div>
             </div>
-            <div class="floating-card card-4" style="top: 30%; right: 20%; animation-delay: 1.5s;">
-                <div class="card-icon">🌾</div>
-                <div class="card-text">Pre-Crop Intelligence</div>
+            <div class="floating-card card-4">
+                <div class="card-icon-wrap"><span class="card-icon">🌾</span></div>
+                <div class="card-text" data-i18n="hero.card_pre_crop">Pre-Crop Intelligence</div>
             </div>
+            <a href="page4.html" class="floating-card card-5">
+                <div class="card-icon-wrap"><span class="card-icon">🎮</span></div>
+                <div class="card-text" data-i18n="hero.card_3d">3D-Visualization</div>
+            </a>
         </div>
     </section>
 
     <!-- Features Section -->
     <section class="features">
         <div class="container">
-            <h2 class="section-title">Key Features</h2>
+            <h2 class="section-title" data-i18n="features.title">Key Features</h2>
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon">🤖</div>
-                    <h3>AI-Powered Detection</h3>
-                    <p>Advanced YOLO-based weed detection system for accurate identification and mapping</p>
+                    <h3 data-i18n="features.ai_detection">AI-Powered Detection</h3>
+                    <p data-i18n="features.ai_detection_desc">Advanced YOLO-based weed detection system for accurate identification and mapping</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">📈</div>
-                    <h3>Growth Modeling</h3>
-                    <p>Monitor crop growth patterns and predict optimal harvest times</p>
+                    <h3 data-i18n="features.growth_modeling">Growth Modeling</h3>
+                    <p data-i18n="features.growth_modeling_desc">Monitor crop growth patterns and predict optimal harvest times</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🎯</div>
-                    <h3>Optimization Engine</h3>
-                    <p>Intelligent optimization algorithms for better resource allocation</p>
+                    <h3 data-i18n="features.optimization">Optimization Engine</h3>
+                    <p data-i18n="features.optimization_desc">Intelligent optimization algorithms for better resource allocation</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🌍</div>
-                    <h3>Eco Scoring</h3>
-                    <p>Comprehensive environmental impact assessment and sustainability metrics</p>
+                    <h3 data-i18n="features.eco_scoring">Eco Scoring</h3>
+                    <p data-i18n="features.eco_scoring_desc">Comprehensive environmental impact assessment and sustainability metrics</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🌾</div>
-                    <h3>Pre-Crop Intelligence</h3>
-                    <p>Advanced farm mapping and risk analysis before planting with interactive visualization</p>
+                    <h3 data-i18n="features.pre_crop">Pre-Crop Intelligence</h3>
+                    <p data-i18n="features.pre_crop_desc">Advanced farm mapping and risk analysis before planting with interactive visualization</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3 data-i18n="features.3d_twin">3D Digital Twin</h3>
+                    <p data-i18n="features.3d_twin_desc">Interactive 3D field simulation with A* pathfinding, growth modeling, and AI recommendations</p>
                 </div>
             </div>
         </div>
@@ -104,19 +125,19 @@
             <div class="stats-grid">
                 <div class="stat-item">
                     <div class="stat-number" data-target="1300">0</div>
-                    <div class="stat-label">Images Processed</div>
+                    <div class="stat-label" data-i18n="stats.images">Images Processed</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-number" data-target="95">0</div>
-                    <div class="stat-label">Accuracy Rate</div>
+                    <div class="stat-label" data-i18n="stats.accuracy">Accuracy Rate</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-number" data-target="24">0</div>
-                    <div class="stat-label">Hours Saved</div>
+                    <div class="stat-label" data-i18n="stats.hours">Hours Saved</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-number" data-target="100">0</div>
-                    <div class="stat-label">Farms Optimized</div>
+                    <div class="stat-label" data-i18n="stats.farms">Farms Optimized</div>
                 </div>
             </div>
         </div>
@@ -127,33 +148,35 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>agroGen.AI</h3>
-                    <p>Transforming agriculture with artificial intelligence</p>
+                    <h3 data-i18n="footer.title">agroGen.AI</h3>
+                    <p data-i18n="footer.subtitle">Transforming agriculture with artificial intelligence</p>
                 </div>
                 <div class="footer-section">
-                    <h4>Quick Links</h4>
+                    <h4 data-i18n="footer.quick_links">Quick Links</h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="page1.html">Weed Detection</a></li>
-                        <li><a href="page2.html">Analytics</a></li>
-                        <li><a href="page3.html">Pre-Crop Intelligence</a></li>
+                        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                        <li><a href="page1.html" data-i18n="nav.weed_detection">Weed Detection</a></li>
+                        <li><a href="page2.html" data-i18n="nav.analytics">Analytics</a></li>
+                        <li><a href="page3.html" data-i18n="nav.pre_crop">Pre-Crop Intelligence</a></li>
+                        <li><a href="page4.html" data-i18n="nav.3d_visualization">3D-Visualization</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
-                    <h4>Technology</h4>
+                    <h4 data-i18n="footer.technology">Technology</h4>
                     <ul>
-                        <li>YOLO Detection</li>
-                        <li>Machine Learning</li>
-                        <li>Computer Vision</li>
+                        <li data-i18n="footer.yolo">YOLO Detection</li>
+                        <li data-i18n="footer.ml">Machine Learning</li>
+                        <li data-i18n="footer.cv">Computer Vision</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 agroGen.AI. All rights reserved.</p>
+                <p data-i18n="footer.copyright">&copy; 2026 agroGen.AI. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
+    <script src="translations.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

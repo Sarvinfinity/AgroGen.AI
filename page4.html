@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061124">
+<title>agroGen.AI — 3D Digital Twin Simulator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles-visualization.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.26.0/plotly.min.js"></script>
+<script src="translations.js"></script>
+</head>
+<body class="body-visualization">
+
+    <!-- Site Navigation -->
+    <nav class="navbar navbar-dark">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🌱</span>
+                <span class="logo-text">agroGen.AI</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="page1.html" class="nav-link">Weed Detection</a></li>
+                <li><a href="page2.html" class="nav-link">Analytics</a></li>
+                <li><a href="page3.html" class="nav-link">Pre-Crop Intelligence</a></li>
+                <li><a href="page4.html" class="nav-link active">3D-Visualization</a></li>
+            </ul>
+            <div class="language-switcher">
+                <button class="lang-btn active" onclick="setLanguage('en')">English</button>
+                <button class="lang-btn" onclick="setLanguage('ta')">தமிழ்</button>
+            </div>
+            <div class="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+<!-- LOADING SCREEN -->
+<div class="loading-overlay viz-loading" id="loader">
+  <div class="loading-logo">AGROGEN.AI</div>
+  <div class="viz-loading-sub">AI DIGITAL TWIN SIMULATOR</div>
+  <div class="loading-bar-container">
+    <div class="loading-bar" id="loading-bar"></div>
+  </div>
+  <div class="loading-text" id="loading-text">INITIALIZING TERRAIN ENGINE...</div>
+</div>
+
+<!-- Onboarding -->
+<div class="onboard viz-onboard" id="onboard" role="dialog" aria-label="Welcome">
+  <h3>Welcome to 3D Digital Twin</h3>
+  <p><span class="kbd">Space</span> play/pause · <span class="kbd">←</span>/<span class="kbd">→</span> step days · <span class="kbd">H</span> hotspots</p>
+  <div class="onboard-btns">
+    <button class="btn-viz btn-viz-primary" onclick="document.getElementById('onboard').style.display='none'">Got it</button>
+    <button class="btn-viz" onclick="document.getElementById('onboard').style.display='none'">Dismiss</button>
+  </div>
+</div>
+
+<!-- SIMULATOR HEADER -->
+<header class="viz-header-bar">
+  <div class="viz-logo">
+    <div class="viz-logo-icon">🌱</div>
+    <div>
+      <div class="viz-logo-text">agroGen.AI</div>
+      <div class="viz-logo-sub">3D Digital Twin</div>
+    </div>
+  </div>
+  <div class="viz-header-center">
+    <div id="sim-status" class="sim-running" style="display:none">
+      <span class="sim-dot"></span> SIMULATION RUNNING
+    </div>
+    <div id="day-display" class="day-display">DAY 1</div>
+  </div>
+  <div class="viz-header-badges">
+    <div class="badge-viz badge-live"><span class="live-dot-viz"></span> LIVE</div>
+    <div class="badge-viz badge-ai">AI POWERED</div>
+    <div id="quick-summary" class="quick-summary">20°C · 72% RH</div>
+    <div id="live-ticker" class="live-ticker-viz" aria-live="polite"><span class="live-dot-viz pulse-viz"></span><span id="live-text">Live telemetry</span></div>
+  </div>
+  <div class="viz-header-actions">
+    <select id="preset-select" aria-label="Preset" class="select-viz">
+      <option value="default">Quick Preset</option>
+      <option value="optimize">Optimize Yield</option>
+      <option value="conserve">Water Conservation</option>
+      <option value="combat">Pest Response</option>
+    </select>
+    <button id="share-btn" class="btn-viz" aria-label="Share">🔗 Share</button>
+    <button id="theme-btn" class="btn-viz" aria-pressed="false" aria-label="Theme">🌗</button>
+  </div>
+</header>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout viz-layout">
+
+  <aside class="sidebar viz-sidebar">
+    <div class="control-card viz-card">
+      <div class="control-card-title">⏱ SIMULATION TIME</div>
+      <div class="slider-group">
+        <div class="slider-header">
+          <span class="slider-label">Growth Day</span>
+          <span class="slider-value" id="day-val">1</span>
+        </div>
+        <input type="range" min="1" max="90" value="1" id="day-slider" class="range-viz">
+      </div>
+      <button class="btn-viz btn-viz-primary" id="play-btn" onclick="togglePlay()">▶ AUTO PLAY</button>
+      <div class="season-wrap">
+        <div class="section-label-viz">SEASON</div>
+        <div class="season-bar">
+          <div class="season-seg active" id="s-spring" style="background:#7fff7f"></div>
+          <div class="season-seg" id="s-summer" style="background:#ffdd44"></div>
+          <div class="season-seg" id="s-autumn" style="background:#ff9944"></div>
+          <div class="season-seg" id="s-winter" style="background:#88ccff"></div>
+        </div>
+        <div class="season-labels"><span>SPR</span><span>SUM</span><span>AUT</span><span>WIN</span></div>
+      </div>
+    </div>
+
+    <div class="control-card viz-card">
+      <div class="control-card-title">🌤 ENVIRONMENT</div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-label">Temperature (°C)</span><span class="slider-value" id="temp-val">22</span></div>
+        <input type="range" min="5" max="45" value="22" id="temp-slider" class="range-viz">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-label">Rainfall (mm)</span><span class="slider-value" id="rain-val">45</span></div>
+        <input type="range" min="0" max="200" value="45" id="rain-slider" class="range-viz">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-label">Sunlight (hrs)</span><span class="slider-value" id="sun-val">8</span></div>
+        <input type="range" min="2" max="14" value="8" id="sun-slider" class="range-viz">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-label">Wind (km/h)</span><span class="slider-value" id="wind-val">12</span></div>
+        <input type="range" min="0" max="60" value="12" id="wind-slider" class="range-viz">
+      </div>
+    </div>
+
+    <div class="control-card viz-card">
+      <div class="control-card-title">🤖 ROBOT CONFIG</div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-label">Start X</span><span class="slider-value" id="sx-val">0</span></div>
+        <input type="range" min="0" max="19" value="0" id="sx-slider" class="range-viz">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-label">Start Y</span><span class="slider-value" id="sy-val">0</span></div>
+        <input type="range" min="0" max="19" value="0" id="sy-slider" class="range-viz">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-label">Goal X</span><span class="slider-value" id="gx-val">19</span></div>
+        <input type="range" min="0" max="19" value="19" id="gx-slider" class="range-viz">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span class="slider-label">Goal Y</span><span class="slider-value" id="gy-val">19</span></div>
+        <input type="range" min="0" max="19" value="19" id="gy-slider" class="range-viz">
+      </div>
+    </div>
+
+    <div class="control-card viz-card">
+      <div class="control-card-title">👁 OVERLAYS</div>
+      <div class="toggle-row-viz">
+        <span class="toggle-label-viz">Show Weeds</span>
+        <div class="toggle-viz on" id="t-weeds" onclick="toggleLayer(this,'weeds')" role="button"></div>
+      </div>
+      <div class="toggle-row-viz">
+        <span class="toggle-label-viz">Show A* Path</span>
+        <div class="toggle-viz on" id="t-path" onclick="toggleLayer(this,'path')" role="button"></div>
+      </div>
+      <div class="toggle-row-viz">
+        <span class="toggle-label-viz">Show Crops</span>
+        <div class="toggle-viz on" id="t-crops" onclick="toggleLayer(this,'crops')" role="button"></div>
+      </div>
+      <div class="toggle-row-viz">
+        <span class="toggle-label-viz">Show Heatmap</span>
+        <div class="toggle-viz" id="t-heat" onclick="toggleLayer(this,'heat')" role="button"></div>
+      </div>
+      <div class="toggle-row-viz">
+        <span class="toggle-label-viz">Robot Position</span>
+        <div class="toggle-viz on" id="t-robot" onclick="toggleLayer(this,'robot')" role="button"></div>
+      </div>
+      <div class="compare-toggle-viz">
+        <button type="button" class="compare-btn-viz active" id="btn-after" onclick="setMode('after')">CURRENT</button>
+        <button type="button" class="compare-btn-viz" id="btn-before" onclick="setMode('before')">DAY 1</button>
+      </div>
+    </div>
+
+    <div class="control-card viz-card">
+      <div class="control-card-title">⚡ ACTIONS</div>
+      <button type="button" class="btn-viz btn-viz-primary" onclick="regenTerrain()">↺ REGEN TERRAIN</button>
+      <button type="button" class="btn-viz btn-viz-danger" onclick="triggerPest()">🐛 SIMULATE PEST</button>
+      <button type="button" class="btn-viz btn-viz-orange" onclick="triggerDrought()">🔥 DROUGHT</button>
+      <button type="button" class="btn-viz btn-viz-primary" onclick="optimizeRoute()">🧠 AI OPTIMIZE PATH</button>
+    </div>
+  </aside>
+
+  <main class="center-panel viz-center">
+    <div class="view-tabs-viz">
+      <div class="tab-viz active" onclick="switchTab('3d',this)">3D FIELD VIEW</div>
+      <div class="tab-viz" onclick="switchTab('analysis',this)">ANALYTICS</div>
+      <div class="tab-viz" onclick="switchTab('heatmap',this)">FIELD HEATMAP</div>
+    </div>
+
+    <div id="plot-container" class="plot-container-viz">
+      <div id="main-plot" class="main-plot-viz"></div>
+      <div class="status-bar-viz">
+        <div class="status-item-viz"><span class="status-dot-viz"></span>TERRAIN ACTIVE</div>
+        <div class="status-item-viz"><span class="status-dot-viz blue-viz"></span>PATH <span id="path-length-bar">0</span> NODES</div>
+        <div class="status-item-viz"><span class="status-dot-viz orange-viz"></span>WEEDS <span id="weed-count-bar">0</span> CELLS</div>
+        <div class="status-item-viz status-right">GRID 20×20 · 400 CELLS</div>
+      </div>
+    </div>
+
+    <div class="analysis-panel-viz" id="analysis-panel">
+      <div class="analysis-grid-viz">
+        <div class="chart-card-viz"><div class="chart-card-title-viz">Growth Curve</div><div id="growth-chart" class="chart-inner"></div></div>
+        <div class="chart-card-viz"><div class="chart-card-title-viz">Weed Spread</div><div id="weed-chart" class="chart-inner"></div></div>
+        <div class="chart-card-viz"><div class="chart-card-title-viz">EcoScore Over Time</div><div id="eco-chart" class="chart-inner"></div></div>
+        <div class="chart-card-viz"><div class="chart-card-title-viz">Environmental Impact</div><div id="env-chart" class="chart-inner"></div></div>
+      </div>
+    </div>
+
+    <div class="analysis-panel-viz" id="heatmap-panel">
+      <div class="chart-card-viz chart-full"><div class="chart-card-title-viz">Field Health Heatmap</div><div id="heatmap-plot" class="heatmap-inner"></div></div>
+    </div>
+  </main>
+
+  <aside class="right-panel viz-right">
+    <div class="section-label-viz">PHASE PROGRESS</div>
+    <div class="phase-row-viz"><div class="phase-dot-viz done"></div><span class="phase-text-viz">Terrain Engine <em>DONE</em></span></div>
+    <div class="phase-row-viz"><div class="phase-dot-viz done"></div><span class="phase-text-viz">Crop Growth <em>DONE</em></span></div>
+    <div class="phase-row-viz"><div class="phase-dot-viz done"></div><span class="phase-text-viz">Weed Clusters <em>DONE</em></span></div>
+    <div class="phase-row-viz"><div class="phase-dot-viz done"></div><span class="phase-text-viz">A* Navigation <em>DONE</em></span></div>
+    <div class="phase-row-viz"><div class="phase-dot-viz active"></div><span class="phase-text-viz">Robot Animation <em>ACTIVE</em></span></div>
+    <div class="phase-row-viz"><div class="phase-dot-viz active"></div><span class="phase-text-viz">EcoScore AI <em>ACTIVE</em></span></div>
+
+    <div class="metric-card-viz">
+      <div class="metric-label-viz">ECO SCORE</div>
+      <div class="eco-ring-viz">
+        <canvas id="eco-canvas" width="100" height="100"></canvas>
+        <div class="eco-label-viz" id="eco-label">—</div>
+      </div>
+    </div>
+
+    <div class="metric-card-viz">
+      <div class="metric-label-viz">CROP HEIGHT</div>
+      <div class="metric-value-viz green-viz" id="m-height">0.0<span class="unit-viz">m</span></div>
+      <div class="metric-bar-viz"><div class="metric-bar-fill-viz" id="bar-height" style="width:0%"></div></div>
+    </div>
+    <div class="metric-card-viz">
+      <div class="metric-label-viz">YIELD FORECAST</div>
+      <div class="metric-value-viz blue-viz" id="m-yield">0<span class="unit-viz">%</span></div>
+      <div class="metric-sub-viz" id="m-yield-sub">Low growth phase</div>
+      <div class="metric-bar-viz"><div class="metric-bar-fill-viz blue-fill" id="bar-yield" style="width:0%"></div></div>
+    </div>
+    <div class="metric-card-viz">
+      <div class="metric-label-viz">WEED COVERAGE</div>
+      <div class="metric-value-viz orange-viz" id="m-weed">0<span class="unit-viz">%</span></div>
+      <div class="metric-bar-viz"><div class="metric-bar-fill-viz orange-fill" id="bar-weed" style="width:0%"></div></div>
+    </div>
+    <div class="metric-card-viz">
+      <div class="metric-label-viz">PATH EFFICIENCY</div>
+      <div class="metric-value-viz green-viz" id="m-path">—</div>
+      <div class="metric-sub-viz">A* optimal route</div>
+    </div>
+
+    <div class="control-card viz-card">
+      <div class="control-card-title">🤖 ROBOT STATUS</div>
+      <div class="robot-status-viz">
+        <div class="robot-row-viz"><span class="robot-key-viz">BATTERY</span><span class="robot-val-viz" id="r-battery">100%</span></div>
+        <div class="robot-row-viz"><span class="robot-key-viz">SPEED</span><span class="robot-val-viz">0.8 m/s</span></div>
+        <div class="robot-row-viz"><span class="robot-key-viz">STATUS</span><span class="robot-val-viz" id="r-status">STANDBY</span></div>
+        <div class="robot-row-viz"><span class="robot-key-viz">LAST ACTION</span><span class="robot-val-viz" id="r-action">Awaiting command</span></div>
+      </div>
+    </div>
+
+    <div class="recommend-card-viz" id="recommend-card">
+      <div class="recommend-title-viz">AI RECOMMENDATION</div>
+      <div id="recommend-text" class="recommend-text-viz">Analyzing...</div>
+      <div class="recommend-actions">
+        <button type="button" class="btn-viz btn-viz-primary" id="apply-reco">Apply</button>
+        <button type="button" class="btn-viz" id="explain-reco">Explain</button>
+      </div>
+    </div>
+    <div class="section-label-viz">AI ALERTS</div>
+    <div id="alert-list" class="alert-list-viz"></div>
+  </aside>
+</div>
+
+<script src="script.js"></script>
+<script src="digital-twin.js"></script>
+</body>
+</html>

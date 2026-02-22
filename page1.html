@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weed Detection - agroGen.AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="translations.js"></script>
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -15,11 +19,16 @@
                 <span class="logo-text">agroGen.AI</span>
             </div>
             <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="page1.html" class="nav-link active">Weed Detection</a></li>
-                <li><a href="page2.html" class="nav-link">Analytics</a></li>
-                <li><a href="page3.html" class="nav-link">Pre-Crop Intelligence</a></li>
+                <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+                <li><a href="page1.html" class="nav-link active" data-i18n="nav.weed_detection">Weed Detection</a></li>
+                <li><a href="page2.html" class="nav-link" data-i18n="nav.analytics">Analytics</a></li>
+                <li><a href="page3.html" class="nav-link" data-i18n="nav.pre_crop">Pre-Crop Intelligence</a></li>
+                <li><a href="page4.html" class="nav-link" data-i18n="nav.3d_visualization">3D-Visualization</a></li>
             </ul>
+            <div class="language-switcher">
+                <button class="lang-btn active" onclick="setLanguage('en')">English</button>
+                <button class="lang-btn" onclick="setLanguage('ta')">தமிழ்</button>
+            </div>
             <div class="hamburger">
                 <span></span>
                 <span></span>
@@ -31,8 +40,8 @@
     <!-- Page Header -->
     <section class="page-header">
         <div class="container">
-            <h1 class="page-title">Weed Detection System</h1>
-            <p class="page-subtitle">Upload your agricultural images for AI-powered weed identification and analysis</p>
+            <h1 class="page-title" data-i18n="page1.title">Weed Detection System</h1>
+            <p class="page-subtitle" data-i18n="page1.subtitle">Upload your agricultural images for AI-powered weed identification and analysis</p>
         </div>
     </section>
 
@@ -43,43 +52,43 @@
             <div class="upload-section">
                 <div class="upload-card">
                     <div class="upload-icon">📤</div>
-                    <h2>Upload Image</h2>
-                    <p>Drag and drop your image here or click to browse</p>
+                    <h2 data-i18n="page1.upload_title">Upload Image</h2>
+                    <p data-i18n="page1.upload_desc">Drag and drop your image here or click to browse</p>
                     <input type="file" id="imageInput" accept="image/*" class="file-input">
-                    <label for="imageInput" class="upload-button">Choose Image</label>
+                    <label for="imageInput" class="upload-button" data-i18n="page1.choose_image">Choose Image</label>
                     <div class="image-preview" id="imagePreview"></div>
                 </div>
             </div>
 
             <!-- Detection Results -->
             <div class="results-section" id="resultsSection" style="display: none;">
-                <h2 class="section-title">Detection Results</h2>
+                <h2 class="section-title" data-i18n="page1.results_title">Detection Results</h2>
                 <div class="results-grid">
                     <div class="result-card">
                         <div class="result-icon">🎯</div>
                         <div class="result-value" id="weedCount">0</div>
-                        <div class="result-label">Weeds Detected</div>
+                        <div class="result-label" data-i18n="page1.weeds_detected">Weeds Detected</div>
                     </div>
                     <div class="result-card">
                         <div class="result-icon">📊</div>
                         <div class="result-value" id="density">0%</div>
-                        <div class="result-label">Weed Density</div>
+                        <div class="result-label" data-i18n="page1.weed_density">Weed Density</div>
                     </div>
                     <div class="result-card">
                         <div class="result-icon">📏</div>
                         <div class="result-value" id="growthHeight">0 cm</div>
-                        <div class="result-label">Growth Height</div>
+                        <div class="result-label" data-i18n="page1.growth_height">Growth Height</div>
                     </div>
                     <div class="result-card">
                         <div class="result-icon">🌿</div>
                         <div class="result-value" id="ecoscore">0</div>
-                        <div class="result-label">Eco Score</div>
+                        <div class="result-label" data-i18n="page1.eco_score">Eco Score</div>
                     </div>
                 </div>
 
                 <!-- Heatmap Visualization -->
                 <div class="visualization-section">
-                    <h3>Weed Density Heatmap</h3>
+                    <h3 data-i18n="page1.heatmap_title">Weed Density Heatmap</h3>
                     <div class="heatmap-container">
                         <canvas id="heatmapCanvas"></canvas>
                     </div>
@@ -87,17 +96,17 @@
 
                 <!-- Coordinates Table -->
                 <div class="coordinates-section">
-                    <h3>Detected Weed Coordinates</h3>
+                    <h3 data-i18n="page1.coordinates_title">Detected Weed Coordinates</h3>
                     <div class="table-container">
                         <table id="coordinatesTable">
                             <thead>
                                 <tr>
-                                    <th>ID</th>
-                                    <th>X Coordinate</th>
-                                    <th>Y Coordinate</th>
-                                    <th>Width</th>
-                                    <th>Height</th>
-                                    <th>Confidence</th>
+                                    <th data-i18n="page1.id">ID</th>
+                                    <th data-i18n="page1.x_coordinate">X Coordinate</th>
+                                    <th data-i18n="page1.y_coordinate">Y Coordinate</th>
+                                    <th data-i18n="page1.width">Width</th>
+                                    <th data-i18n="page1.height">Height</th>
+                                    <th data-i18n="page1.confidence">Confidence</th>
                                 </tr>
                             </thead>
                             <tbody id="coordinatesBody">
@@ -109,8 +118,8 @@
 
             <!-- Action Buttons -->
             <div class="action-buttons">
-                <button class="btn btn-primary" id="analyzeBtn" style="display: none;">Analyze Image</button>
-                <button class="btn btn-secondary" id="resetBtn" style="display: none;">Reset</button>
+                <button class="btn btn-primary" id="analyzeBtn" style="display: none;" data-i18n="page1.analyze_btn">Analyze Image</button>
+                <button class="btn btn-secondary" id="resetBtn" style="display: none;" data-i18n="page1.reset_btn">Reset</button>
             </div>
         </div>
     </section>
@@ -120,33 +129,35 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>agroGen.AI</h3>
-                    <p>Transforming agriculture with artificial intelligence</p>
+                    <h3 data-i18n="footer.title">agroGen.AI</h3>
+                    <p data-i18n="footer.subtitle">Transforming agriculture with artificial intelligence</p>
                 </div>
                 <div class="footer-section">
-                    <h4>Quick Links</h4>
+                    <h4 data-i18n="footer.quick_links">Quick Links</h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="page1.html">Weed Detection</a></li>
-                        <li><a href="page2.html">Analytics</a></li>
-                        <li><a href="page3.html">Pre-Crop Intelligence</a></li>
+                        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                        <li><a href="page1.html" data-i18n="nav.weed_detection">Weed Detection</a></li>
+                        <li><a href="page2.html" data-i18n="nav.analytics">Analytics</a></li>
+                        <li><a href="page3.html" data-i18n="nav.pre_crop">Pre-Crop Intelligence</a></li>
+                        <li><a href="page4.html" data-i18n="nav.3d_visualization">3D-Visualization</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
-                    <h4>Technology</h4>
+                    <h4 data-i18n="footer.technology">Technology</h4>
                     <ul>
-                        <li>YOLO Detection</li>
-                        <li>Machine Learning</li>
-                        <li>Computer Vision</li>
+                        <li data-i18n="footer.yolo">YOLO Detection</li>
+                        <li data-i18n="footer.ml">Machine Learning</li>
+                        <li data-i18n="footer.cv">Computer Vision</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 agroGen.AI. All rights reserved.</p>
+                <p data-i18n="footer.copyright">&copy; 2026 agroGen.AI. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
+    <script src="translations.js"></script>
     <script src="script.js"></script>
     <script src="page1.js"></script>
 </body>

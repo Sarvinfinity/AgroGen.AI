@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Phi3 - Employee Information</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 60px 20px;
+        }
+
+        /* === MAIN CONTAINER === */
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0px 10px 40px rgba(0,0,0,0.06);
+        }
+
+        /* === HEADER === */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #3c6e47; /* Green tone from dashboard */
+        }
+
+        .header p {
+            margin-top: 8px;
+            font-size: 1.1rem;
+            color: #6b7280;
+        }
+
+        /* === SEARCH BAR === */
+        .search-container {
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1.5px solid #dcdfe4;
+            border-radius: 12px;
+            background: #fafbfc;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: #6e93f7; /* subtle purple-blue from UI */
+            outline: none;
+            background: #ffffff;
+        }
+
+        /* === BUTTON === */
+        .search-box button {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(135deg, #6fa46f, #4b9960);
+            transition: 0.2s;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .search-box button:hover {
+            transform: translateY(-2px);
+        }
+
+        .search-box button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* === RESULTS === */
+        .results-container {
+            margin-top: 25px;
+        }
+
+        .answer-box {
+            background: #fcfcfc;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0px 5px 18px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #71a76c;
+        }
+
+        .answer-box h3 {
+            color: #3c6e47;
+            margin-bottom: 12px;
+        }
+
+        .answer-box p {
+            line-height: 1.6;
+            color: #444;
+            white-space: pre-wrap;
+        }
+
+        /* === SOURCES === */
+        .sources {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid #e4e4e4;
+        }
+
+        .sources h4 {
+            margin-bottom: 10px;
+            color: #6b7280;
+        }
+
+        .source-item {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        .source-item strong {
+            color: #4c8d55;
+        }
+
+        /* === WELCOME CARD === */
+        .welcome-message {
+            background: #eaf5ec;
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            border-left: 4px solid #4c8d55;
+            color: #2c5e38;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #4c8d55;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #dfeee4;
+            border-top: 4px solid #4b9960;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* === MOBILE === */
+        @media (max-width: 600px) {
+            .container { padding: 25px; }
+            .search-box { flex-direction: column; }
+            .search-box button { width: 100%; }
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>agroGen.AI</h1>
+            <p>Your Farm's Information Assistant</p>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="queryInput"
+                    placeholder="Search employee information…"
+                    onkeypress="if(event.key==='Enter') search()"
+                >
+                <button id="searchBtn" onclick="search()">Search</button>
+            </div>
+        </div>
+
+        <div id="resultsContainer">
+            <div class="welcome-message">
+                <h3>👋 Welcome</h3>
+                <p>Ask anything.....</p>
+                <small>Powered by Phi3 · RAG Enabled. agroGen.AI</small>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        async function search() {
+            const query = document.getElementById('queryInput').value.trim();
+            const resultsContainer = document.getElementById('resultsContainer');
+            const searchBtn = document.getElementById('searchBtn');
+
+            if (!query) return alert("Enter a query");
+
+            resultsContainer.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Generating answer...</p>
+                </div>`;
+
+            searchBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/search', {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ query })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    resultsContainer.innerHTML = `<div class="error">Error: ${data.error}</div>`;
+                    return;
+                }
+
+                let html = `
+                    <div class="answer-box">
+                        <h3>🔍 Result</h3>
+                        <p>${escapeHtml(data.answer)}</p>
+                `;
+
+                if (data.sources?.length) {
+                    html += `<div class="sources"><h4>Sources</h4>`;
+                    data.sources.forEach((s, i) => {
+                        html += `
+                            <div class="source-item">
+                                <strong>Source ${i + 1}:</strong>
+                                ${escapeHtml(s.text.substring(0, 150))}...
+                            </div>`;
+                    });
+                    html += `</div>`;
+                }
+
+                html += `</div>`;
+                resultsContainer.innerHTML = html;
+
+            } catch (err) {
+                resultsContainer.innerHTML = `<div class="error">Error: ${err.message}</div>`;
+            }
+
+            searchBtn.disabled = false;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'
+            }[tag]));
+        }
+    </script>
+
+</body>
+</html>

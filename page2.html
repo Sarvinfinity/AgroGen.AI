@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analytics Dashboard - agroGen.AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="translations.js"></script>
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -15,11 +19,16 @@
                 <span class="logo-text">agroGen.AI</span>
             </div>
             <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="page1.html" class="nav-link">Weed Detection</a></li>
-                <li><a href="page2.html" class="nav-link active">Analytics</a></li>
-                <li><a href="page3.html" class="nav-link">Pre-Crop Intelligence</a></li>
+                <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+                <li><a href="page1.html" class="nav-link" data-i18n="nav.weed_detection">Weed Detection</a></li>
+                <li><a href="page2.html" class="nav-link active" data-i18n="nav.analytics">Analytics</a></li>
+                <li><a href="page3.html" class="nav-link" data-i18n="nav.pre_crop">Pre-Crop Intelligence</a></li>
+                <li><a href="page4.html" class="nav-link" data-i18n="nav.3d_visualization">3D-Visualization</a></li>
             </ul>
+            <div class="language-switcher">
+                <button class="lang-btn active" onclick="setLanguage('en')">English</button>
+                <button class="lang-btn" onclick="setLanguage('ta')">தமிழ்</button>
+            </div>
             <div class="hamburger">
                 <span></span>
                 <span></span>
@@ -31,8 +40,8 @@
     <!-- Page Header -->
     <section class="page-header">
         <div class="container">
-            <h1 class="page-title">Analytics Dashboard</h1>
-            <p class="page-subtitle">Comprehensive insights into your agricultural operations</p>
+            <h1 class="page-title" data-i18n="page2.title">Analytics Dashboard</h1>
+            <p class="page-subtitle" data-i18n="page2.subtitle">Comprehensive insights into your agricultural operations</p>
         </div>
     </section>
 
@@ -45,24 +54,24 @@
                     <div class="stat-icon-large">📈</div>
                     <div class="stat-content">
                         <div class="stat-value-large" id="totalDetections">1,247</div>
-                        <div class="stat-label-large">Total Detections</div>
-                        <div class="stat-change positive">+12% from last month</div>
+                        <div class="stat-label-large" data-i18n="page2.total_detections">Total Detections</div>
+                        <div class="stat-change positive" data-i18n="page2.from_last_month">+12% from last month</div>
                     </div>
                 </div>
                 <div class="stat-card-large">
                     <div class="stat-icon-large">🎯</div>
                     <div class="stat-content">
                         <div class="stat-value-large" id="avgAccuracy">94.5%</div>
-                        <div class="stat-label-large">Average Accuracy</div>
-                        <div class="stat-change positive">+2.3% improvement</div>
+                        <div class="stat-label-large" data-i18n="page2.avg_accuracy">Average Accuracy</div>
+                        <div class="stat-change positive" data-i18n="page2.accuracy_improvement">+2.3% improvement</div>
                     </div>
                 </div>
                 <div class="stat-card-large">
                     <div class="stat-icon-large">🌿</div>
                     <div class="stat-content">
                         <div class="stat-value-large" id="avgEcoScore">8.2</div>
-                        <div class="stat-label-large">Average Eco Score</div>
-                        <div class="stat-change positive">+0.5 points</div>
+                        <div class="stat-label-large" data-i18n="page2.avg_eco_score">Average Eco Score</div>
+                        <div class="stat-change positive" data-i18n="page2.eco_improvement">+0.5 points</div>
                     </div>
                 </div>
             </div>
@@ -70,38 +79,38 @@
             <!-- Charts Section -->
             <div class="charts-section">
                 <div class="chart-container">
-                    <h3>Weed Detection Trends</h3>
+                    <h3 data-i18n="page2.trends_title">Weed Detection Trends</h3>
                     <canvas id="trendChart"></canvas>
                 </div>
                 <div class="chart-container">
-                    <h3>Eco Score Distribution</h3>
+                    <h3 data-i18n="page2.eco_distribution">Eco Score Distribution</h3>
                     <canvas id="ecoChart"></canvas>
                 </div>
             </div>
 
             <!-- Data Table -->
             <div class="data-table-section">
-                <h2 class="section-title">Recent Analysis History</h2>
+                <h2 class="section-title" data-i18n="page2.history_title">Recent Analysis History</h2>
                 <div class="table-filters">
                     <select id="filterSelect" class="filter-select">
-                        <option value="all">All Records</option>
-                        <option value="today">Today</option>
-                        <option value="week">This Week</option>
-                        <option value="month">This Month</option>
+                        <option value="all" data-i18n="page2.all_records">All Records</option>
+                        <option value="today" data-i18n="page2.today">Today</option>
+                        <option value="week" data-i18n="page2.this_week">This Week</option>
+                        <option value="month" data-i18n="page2.this_month">This Month</option>
                     </select>
-                    <input type="text" id="searchInput" class="search-input" placeholder="Search...">
+                    <input type="text" id="searchInput" class="search-input" data-i18n-placeholder="page2.search" placeholder="Search...">
                 </div>
                 <div class="table-container">
                     <table id="analyticsTable">
                         <thead>
                             <tr>
-                                <th>Date</th>
-                                <th>Image</th>
-                                <th>Weeds Detected</th>
-                                <th>Density</th>
-                                <th>Growth Height</th>
-                                <th>Eco Score</th>
-                                <th>Status</th>
+                                <th data-i18n="page2.date">Date</th>
+                                <th data-i18n="page2.image">Image</th>
+                                <th data-i18n="page2.weeds">Weeds Detected</th>
+                                <th data-i18n="page2.density">Density</th>
+                                <th data-i18n="page2.height">Growth Height</th>
+                                <th data-i18n="page2.score">Eco Score</th>
+                                <th data-i18n="page2.status">Status</th>
                             </tr>
                         </thead>
                         <tbody id="analyticsBody">
@@ -112,7 +121,7 @@
                                 <td>15.3%</td>
                                 <td>20 cm</td>
                                 <td>8.5</td>
-                                <td><span class="status-badge success">Optimal</span></td>
+                                <td><span class="status-badge success" data-i18n="page2.optimal">Optimal</span></td>
                             </tr>
                             <tr>
                                 <td>2024-01-14</td>
@@ -121,7 +130,7 @@
                                 <td>10.2%</td>
                                 <td>18 cm</td>
                                 <td>9.1</td>
-                                <td><span class="status-badge success">Optimal</span></td>
+                                <td><span class="status-badge success" data-i18n="page2.optimal">Optimal</span></td>
                             </tr>
                             <tr>
                                 <td>2024-01-13</td>
@@ -130,7 +139,7 @@
                                 <td>28.7%</td>
                                 <td>22 cm</td>
                                 <td>7.2</td>
-                                <td><span class="status-badge warning">Action Needed</span></td>
+                                <td><span class="status-badge warning" data-i18n="page2.action_needed">Action Needed</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -139,25 +148,25 @@
 
             <!-- Optimization Recommendations -->
             <div class="recommendations-section">
-                <h2 class="section-title">Optimization Recommendations</h2>
+                <h2 class="section-title" data-i18n="page2.recommendations_title">Optimization Recommendations</h2>
                 <div class="recommendations-grid">
                     <div class="recommendation-card">
                         <div class="rec-icon">💧</div>
-                        <h4>Water Management</h4>
-                        <p>Optimize irrigation schedule based on detected weed density patterns</p>
-                        <div class="rec-impact">Impact: High</div>
+                        <h4 data-i18n="page2.water_management">Water Management</h4>
+                        <p data-i18n="page2.water_desc">Optimize irrigation schedule based on detected weed density patterns</p>
+                        <div class="rec-impact" data-i18n="page2.impact_high">Impact: High</div>
                     </div>
                     <div class="recommendation-card">
                         <div class="rec-icon">🌾</div>
-                        <h4>Fertilizer Application</h4>
-                        <p>Adjust fertilizer distribution to target high-weed areas</p>
-                        <div class="rec-impact">Impact: Medium</div>
+                        <h4 data-i18n="page2.fertilizer">Fertilizer Application</h4>
+                        <p data-i18n="page2.fertilizer_desc">Adjust fertilizer distribution to target high-weed areas</p>
+                        <div class="rec-impact" data-i18n="page2.impact_medium">Impact: Medium</div>
                     </div>
                     <div class="recommendation-card">
                         <div class="rec-icon">🔧</div>
-                        <h4>Mechanical Control</h4>
-                        <p>Schedule targeted weeding in identified high-density zones</p>
-                        <div class="rec-impact">Impact: High</div>
+                        <h4 data-i18n="page2.mechanical">Mechanical Control</h4>
+                        <p data-i18n="page2.mechanical_desc">Schedule targeted weeding in identified high-density zones</p>
+                        <div class="rec-impact" data-i18n="page2.impact_high">Impact: High</div>
                     </div>
                 </div>
             </div>
@@ -169,33 +178,35 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>agroGen.AI</h3>
-                    <p>Transforming agriculture with artificial intelligence</p>
+                    <h3 data-i18n="footer.title">agroGen.AI</h3>
+                    <p data-i18n="footer.subtitle">Transforming agriculture with artificial intelligence</p>
                 </div>
                 <div class="footer-section">
-                    <h4>Quick Links</h4>
+                    <h4 data-i18n="footer.quick_links">Quick Links</h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="page1.html">Weed Detection</a></li>
-                        <li><a href="page2.html">Analytics</a></li>
-                        <li><a href="page3.html">Pre-Crop Intelligence</a></li>
+                        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                        <li><a href="page1.html" data-i18n="nav.weed_detection">Weed Detection</a></li>
+                        <li><a href="page2.html" data-i18n="nav.analytics">Analytics</a></li>
+                        <li><a href="page3.html" data-i18n="nav.pre_crop">Pre-Crop Intelligence</a></li>
+                        <li><a href="page4.html" data-i18n="nav.3d_visualization">3D-Visualization</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
-                    <h4>Technology</h4>
+                    <h4 data-i18n="footer.technology">Technology</h4>
                     <ul>
-                        <li>YOLO Detection</li>
-                        <li>Machine Learning</li>
-                        <li>Computer Vision</li>
+                        <li data-i18n="footer.yolo">YOLO Detection</li>
+                        <li data-i18n="footer.ml">Machine Learning</li>
+                        <li data-i18n="footer.cv">Computer Vision</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 agroGen.AI. All rights reserved.</p>
+                <p data-i18n="footer.copyright">&copy; 2026 agroGen.AI. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
+    <script src="translations.js"></script>
     <script src="script.js"></script>
     <script src="page2.js"></script>
 </body>

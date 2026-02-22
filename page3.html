@@ -626,6 +626,7 @@
     }
   }
 </style>
+<script src="translations.js"></script>
 </head>
 <body>
 
@@ -648,8 +649,12 @@
     </div>
   </div>
   <div class="header-right">
+    <div style="margin-right: 20px; display: flex; gap: 8px;">
+      <button class="lang-btn active" onclick="setLanguage('en')" style="padding: 6px 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 4px; cursor: pointer; font-size: 12px;">EN</button>
+      <button class="lang-btn" onclick="setLanguage('ta')" style="padding: 6px 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 4px; cursor: pointer; font-size: 12px;">TA</button>
+    </div>
     <div class="status-dot"></div>
-    SIMULATION ACTIVE &nbsp;|&nbsp; Grid 20×20 &nbsp;|&nbsp; <span id="headerCrop">Rice</span>
+    <span data-i18n="page3.simulation_active">SIMULATION ACTIVE</span> &nbsp;|&nbsp; Grid 20×20 &nbsp;|&nbsp; <span id="headerCrop">Rice</span>
   </div>
 </header>
 
